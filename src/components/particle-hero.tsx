@@ -183,7 +183,7 @@ function resample(pts: V3[], n: number): V3[] {
 }
 
 export const HERO_MODELS = ['Dining Table', 'Staircase', 'Railing', 'Chandelier'];
-const SHOW_SECONDS = 5.4;
+const SHOW_SECONDS = 4.0;
 const TRANS_SECONDS = 2.8;
 const CYCLE_SECONDS = SHOW_SECONDS + TRANS_SECONDS;
 const FIRST_ASSEMBLY = 1.8;
@@ -277,8 +277,8 @@ export function HeroCanvas() {
       }
       const narrow = w < 820;
       const cx = narrow ? w * 0.5 : w * 0.69;
-      const cy = h * (narrow ? 0.66 : 0.52);
-      const scale = Math.min(w / (narrow ? 8.5 : 11.5), h / 5.8);
+      const cy = h * (narrow ? 0.84 : 0.52);
+      const scale = Math.min(w / (narrow ? 10 : 11.5), h / 6);
       mouse.current.tx += ((mouse.current.x >= 0 ? (mouse.current.x / Math.max(w, 1) - 0.5) : 0) - mouse.current.tx) * 0.05;
       const rotNow = rotY + mouse.current.tx * 1.4;
       const rotX = 0.5 + (mouse.current.y >= 0 ? (mouse.current.y / Math.max(h, 1) - 0.5) * 0.5 : 0);

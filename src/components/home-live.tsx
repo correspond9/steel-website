@@ -15,6 +15,7 @@ function Hero() {
       <img className="hl-hero-bg" src="/images/home-hero-bg.jpg" alt="" aria-hidden="true" />
       <div className="hl-hero-shade" aria-hidden="true" />
       <div className="ad-vars hl-hero-canvas" aria-hidden="true"><HeroCanvas /></div>
+      <p className="hl-hero-hint">Click on the animation to change</p>
       <div className="hl-hero-copy">
         <p className="hl-eyebrow">Steel Decor · Interior &amp; Exterior Metalwork</p>
         <h1>Bespoke Metalwork<br />Crafted to Last</h1>
