@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, Phone, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 /* The one shared site header/footer used by every actual page
    (Home, About, Projects, Contact, Tables, Dining Tables, Product),
@@ -22,7 +22,6 @@ export function SiteHeader() {
       <nav className={`hl-nav${open ? ' is-open' : ''}`} aria-label="Main">
         {LINKS.map((l) => <a key={l.label} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
       </nav>
-      <a href="tel:+919867447907" className="hl-phone"><Phone size={16} /> +91 98674 47907</a>
       <button type="button" className="hl-menu-btn" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? <X size={22} /> : <Menu size={22} />}
       </button>
