@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { ArrowRight, Eye, Target } from 'lucide-react';
 import { Gauge } from './animation-demo';
 import { SiteFooter, SiteHeader } from './site-header';
@@ -6,17 +6,10 @@ import { SiteFooter, SiteHeader } from './site-header';
 /* About Us rebuilt from the live Get to Know Us page (steeldecor.co.in),
    excluding its contact form. Production text and photography throughout. */
 
+/* Content renders visible immediately; motion comes from the gauges and hover
+   states rather than JS-gated opacity, so nothing depends on an observer firing. */
 function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setOn(true); io.disconnect(); } }, { threshold: 0.12 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return <div ref={ref} className={`hl-reveal ${on ? 'is-in' : ''} ${className}`}>{children}</div>;
+  return <div className={className}>{children}</div>;
 }
 
 function Hero() {

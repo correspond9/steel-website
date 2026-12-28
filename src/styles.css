@@ -771,3 +771,43 @@ a.ad-btn-gold,a.ad-btn-ghost{text-decoration:none;display:inline-block}
 .cl-sent{margin:0;color:#e9c95e;font-size:14px}
 .cl-privacy{margin:0;color:var(--ad-muted);font-size:12px;opacity:.8}
 @media(max-width:860px){.cl-grid{grid-template-columns:1fr;gap:28px}.cl-hero{padding-top:48px}}
+
+/* contact page layout v2: full-width balanced grid (heading + contacts left, form top-right) */
+.contact-live{background:radial-gradient(900px 520px at 80% 0%,rgba(217,180,91,.10),transparent 65%),#0d0b08}
+.cl-section{padding:56px 0 88px}
+.cl-wrap{max-width:1300px;margin:0 auto;padding:0 32px}
+.cl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:56px;align-items:start}
+.cl-title{font-family:var(--font-display,serif);font-weight:500;font-size:clamp(38px,4.4vw,66px);line-height:1.08;margin:0 0 20px;background:linear-gradient(120deg,#f6e7bb,#d9b45b 55%,#a67c2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cl-lead{color:var(--ad-muted);font-size:clamp(16px,1.35vw,18.5px);line-height:1.65;max-width:540px;margin:0}
+.cl-lines{margin-top:44px}
+.cl-card-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px}
+.cl-card{display:flex;align-items:center;gap:13px;border:1px solid rgba(217,180,91,.3);border-radius:16px;padding:14px 16px;color:var(--ad-text);text-decoration:none;background:rgba(20,17,10,.72);font-size:15px;transition:border-color .3s,transform .3s;min-width:0}
+.cl-card:hover{border-color:#e9c95e;transform:translateY(-2px)}
+.cl-card-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;border:1px solid rgba(217,180,91,.45);color:var(--ad-gold);background:rgba(217,180,91,.08)}
+.cl-card-text{display:block;min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.cl-card b{display:block;color:var(--ad-gold-soft);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px;font-weight:600}
+.cl-card-arrow{margin-left:auto;color:var(--ad-gold);opacity:.55;flex:none;transition:opacity .3s,transform .3s}
+.cl-card:hover .cl-card-arrow{opacity:1;transform:translateX(3px)}
+.cl-note{display:flex;gap:10px;align-items:flex-start;color:var(--ad-muted);font-size:14px;line-height:1.6;margin:20px 0 0;max-width:460px}
+.cl-note svg{color:var(--ad-gold);flex:none;margin-top:3px}
+.cl-right .cl-form{margin:0}
+.cl-form{border:1px solid rgba(217,180,91,.35);border-radius:22px;background:var(--ad-panel);padding:28px;display:grid;gap:16px}
+.cl-form .hl-eyebrow{margin-bottom:2px}
+.cl-form label{display:grid;gap:7px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ad-muted)}
+.cl-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cl-form input,.cl-form textarea{width:100%;background:#0d0b08;border:1px solid rgba(217,180,91,.4);border-radius:10px;padding:12px 14px;color:var(--ad-text);font-size:15px;font-family:inherit;text-transform:none;letter-spacing:normal}
+.cl-form input:focus,.cl-form textarea:focus{outline:none;border-color:#e9c95e}
+.cl-submit{justify-self:start}
+.cl-sent{margin:0;color:#e9c95e;font-size:14px}
+.cl-privacy{margin:0;color:var(--ad-muted);font-size:12px;opacity:.8}
+@media(max-width:980px){
+ .cl-grid{grid-template-columns:1fr;gap:36px}
+ .cl-wrap{padding:0 22px}
+ .cl-section{padding:40px 0 64px}
+ .cl-lines{margin-top:30px}
+}
+@media(max-width:560px){
+ .cl-card-list{grid-template-columns:1fr}
+ .cl-form-row{grid-template-columns:1fr}
+ .cl-form{padding:22px}
+}
