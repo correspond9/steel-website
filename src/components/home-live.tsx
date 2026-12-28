@@ -7,11 +7,12 @@ import { HeroCanvas } from './animation-demo';
    below it on the production site (masterpieces, promise, process, services,
    contact) are being rebuilt as separate pages one by one. */
 
-function Header() {
+export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const links = [
     { label: 'Home', href: '/' },
     { label: 'Our Projects', href: '/projects' },
+    { label: 'About Us', href: '/about-us' },
     { label: 'Contact', href: '/contact' },
   ];
   return (
@@ -50,10 +51,31 @@ function Hero() {
   );
 }
 
+export function SiteFooter() {
+  return (
+    <footer className="hl-footer">
+      <a href="/" className="hl-logo hl-logo-footer" aria-label="Steel Decor — home">
+        <img src="/images/steel-decor-logo.png" alt="Steel Decor" />
+      </a>
+      <p>Reach out for custom metalwork solutions.</p>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/projects">Our Projects</a>
+        <a href="/about-us">About Us</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      <p className="hl-footer-contact">
+        <a href="mailto:k.dodia@steeldecor.co.in">k.dodia@steeldecor.co.in</a> · <a href="tel:+919867447907">+91 9867447907</a>
+      </p>
+      <p className="hl-copyright">Steel Decor © 2026. All rights reserved.</p>
+    </footer>
+  );
+}
+
 export function HomeLive() {
   return (
     <main className="home-live ad-vars">
-      <Header />
+      <SiteHeader />
       <Hero />
     </main>
   );
