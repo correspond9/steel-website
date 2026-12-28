@@ -79,28 +79,14 @@ function Founder() {
   return (
     <section className="hl-section al-section-tight">
       <Reveal className="al-founder">
-        <p className="hl-eyebrow">Our Founder</p>
-        <h2>Founded by Ketan Dodia.</h2>
+        <p className="hl-eyebrow">Who We Are</p>
+        <h2>Driven by craftsmanship.</h2>
         <p>
-          Our strength lies in our individuality. Founded by Ketan Dodia, Steel Decor brings together a focused
-          team of specialists across steel fabrication, design, and project execution, all committed to delivering
-          precise, high-quality metal solutions for every project.
+          Our strength lies in our individuality. Steel Decor brings together a focused team of specialists
+          across steel fabrication, design, and project execution, all committed to delivering precise,
+          high-quality metal solutions for every project.
         </p>
       </Reveal>
-      <div className="al-team-grid">
-        {[
-          { img: '/images/about-team-1.jpg', name: 'Jaden Smith', role: 'Architect', alt: 'Jaden Smith, Architect' },
-          { img: '/images/about-team-2.jpg', name: 'Jessica Kim', role: 'Photographer', alt: 'Jessica Kim, Photographer' },
-        ].map((m) => (
-          <Reveal key={m.name} className="al-team-card">
-            <img src={m.img} alt={m.alt} loading="lazy" />
-            <div>
-              <h3>{m.name}</h3>
-              <p>{m.role}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
     </section>
   );
 }
@@ -118,8 +104,7 @@ function Testimonial() {
         <div className="al-testimonial-who">
           <img src="/images/about-avatar.jpg" alt="Close-up of a sleek metal staircase railing crafted with precision and polished to a smooth finish" loading="lazy" />
           <span>
-            <b>Dipesh .K</b>
-            <small>Benchmark Plus</small>
+            <b>Benchmark Plus</b>
           </span>
         </div>
       </Reveal>
