@@ -1068,13 +1068,13 @@ function DemoShell({ active, children }: { active: string; children: React.React
   return (
     <div className="animation-demo">
       <SiteHeader />
-      <header className="ad-topbar">
-        <nav>
-          {DEMO_LINKS.map((l) => (
-            <a key={l.slug} href={l.path} className={active === l.slug ? 'is-on' : ''}>{l.label}</a>
-          ))}
-        </nav>
-      </header>
+      {/* In-content concept switcher (not a second header bar) */}
+      <nav className="ad-concept-nav" aria-label="Animation concepts">
+        <span>Concepts</span>
+        {DEMO_LINKS.map((l) => (
+          <a key={l.slug} href={l.path} className={active === l.slug ? 'is-on' : ''}>{l.label}</a>
+        ))}
+      </nav>
       {children}
       <footer className="ad-footer">
         <span>SteelX Décor — animation concept demo</span>
@@ -1085,7 +1085,7 @@ function DemoShell({ active, children }: { active: string; children: React.React
 }
 
 const HUB_CARDS = [
-  { num: '01', title: 'Particle Hero', path: '/animation-preview/hero', desc: 'Gold particles coalesce into a rotating 3D dining table. Cursor-reactive; click the scene to replay.' },
+  { num: '01', title: 'Particle Hero', path: '/animation-preview/hero', desc: 'Gold particles assemble into rotating 3D metalwork forms — table, staircase, railing, chandelier — then dissolve and re-form as the next. Click to skip ahead.' },
   { num: '02', title: 'Fabrication Sequence', path: '/animation-preview/fabrication', desc: 'Scroll-pinned build: raw sheet → laser cut with sparks → formed → welded → PVD gold polish.' },
   { num: '03', title: '3D Product Viewer', path: '/animation-preview/product-3d', desc: 'Real-time Three.js table. Drag to rotate, switch PVD finishes, pull it apart with exploded view.' },
   { num: '04', title: 'Constellation Navigation', path: '/animation-preview/constellation', desc: 'Tables subcategories as connected nodes. Click a node to open its real subcategory page.' },

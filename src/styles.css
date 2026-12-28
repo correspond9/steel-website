@@ -829,3 +829,10 @@ a.ad-btn-gold,a.ad-btn-ghost{text-decoration:none;display:inline-block}
  .hl-footer-inner{grid-template-columns:1fr 1fr;gap:26px;padding:0 22px}
  .hl-footer-brand{grid-column:1/-1}
 }
+
+/* demo pages: in-content concept switcher instead of a second top bar */
+.ad-concept-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;max-width:1500px;margin:0 auto;padding:18px 6vw 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ad-concept-nav>span{color:var(--ad-gold);letter-spacing:.2em;margin-right:8px;font-size:11px}
+.ad-concept-nav a{color:var(--ad-muted);text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid rgba(217,180,91,.22)}
+.ad-concept-nav a:hover{color:var(--ad-gold-soft);border-color:rgba(217,180,91,.5)}
+.ad-concept-nav a.is-on{color:#171205;background:var(--ad-gold);border-color:var(--ad-gold);font-weight:700}
