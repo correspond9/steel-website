@@ -16,13 +16,14 @@ export const projectPhotos = { hero: hero.url, residence: residence.url, hotel: 
 export const categories = ['Residential', 'Hospitality', 'Commercial', 'Retail', 'Office', 'All Projects'] as const;
 export type ProjectCategory = typeof categories[number];
 export const completedProjects = [
-  { name: 'The Elysian Hotel', location: 'Mumbai, India', category: 'Hospitality', image: residence.url },
-  { name: 'Aurelia Residences', location: 'Bengaluru, India', category: 'Residential', image: hotel.url },
-  { name: 'Vantage Corporate HQ', location: 'Hyderabad, India', category: 'Commercial', image: lounge.url },
-  { name: 'Helix Executive Office', location: 'Delhi, India', category: 'Office', image: office.url },
-  { name: 'Serene Wellness Club', location: 'Goa, India', category: 'Commercial', image: wellness.url },
+  { name: 'IndiaBulls', location: 'Mumbai, India', category: 'Commercial', image: '/images/project-indiabulls-1.jpg' },
+  { name: 'Amazon', location: 'Hyderabad, India', category: 'Commercial', image: '/images/project-staircase.jpg' },
+  { name: 'Finastra', location: 'Pune, India', category: 'Office', image: '/images/project-finastra-1.jpg' },
+  { name: 'Doha Bank', location: 'Mumbai, India', category: 'Commercial', image: '/images/project-doha-1.jpg' },
+  { name: 'Residence Villa', location: 'Hyderabad, India', category: 'Residential', image: '/images/project-villa-1.jpg' },
+  { name: 'Commercial Space', location: 'Mumbai, India', category: 'Commercial', image: '/images/project-commercial-1.jpg' },
 ];
 export function filterProjects(category: ProjectCategory) {
   return category === 'All Projects' ? completedProjects : completedProjects.filter(project => project.category === category);
 }
-export const projectStatistics = { delivered: 250, finishes: 6, sectors: 4 };
+export const projectStatistics = { delivered: 150, finishes: 6, sectors: 4 };
