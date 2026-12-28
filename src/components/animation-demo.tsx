@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Fabrication3D } from './fabrication-3d';
+import { SiteHeader } from './site-header';
 
 /* Visual demo of 3D / particle-level animation concepts for SteelX Décor.
    Sections: particle-morph hero · scroll fabrication · Three.js product viewer ·
@@ -872,9 +873,8 @@ const DEMO_LINKS = [
 function DemoShell({ active, children }: { active: string; children: React.ReactNode }) {
   return (
     <div className="animation-demo">
+      <SiteHeader />
       <header className="ad-topbar">
-        <a className="ad-brand" href="/animation-preview">STEELX DÉCOR</a>
-        <span className="ad-demo-chip">Animation concepts — demo</span>
         <nav>
           {DEMO_LINKS.map((l) => (
             <a key={l.slug} href={l.path} className={active === l.slug ? 'is-on' : ''}>{l.label}</a>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Eye, Target } from 'lucide-react';
 import { Gauge } from './animation-demo';
-import { SiteFooter, SiteHeader } from './home-live';
+import { SiteFooter, SiteHeader } from './site-header';
 
 /* About Us rebuilt from the live Get to Know Us page (steeldecor.co.in),
    excluding its contact form. Production text and photography throughout. */

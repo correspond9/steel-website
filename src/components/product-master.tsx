@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { finishes, gallery, photos, product, productFaqs, relatedProducts, seatingOptions } from '@/lib/product-template';
 import { ProductViewer } from '@/components/animation-demo';
+import { SiteHeader } from '@/components/site-header';
 
 function Wordmark() {
   return <div className="pm-wordmark"><span>SteelX Décor<sup>®</sup></span><small>SS PVD FURNITURE</small></div>;
@@ -17,12 +18,6 @@ function Swatches({ selected, onSelect, large = false }: { selected?: number; on
 }
 function ContactButton({ children, gold = false }: { children: ReactNode; gold?: boolean }) {
   return <Button asChild variant="ghost" className={gold ? 'pm-cta gold-button' : 'pm-cta pm-outline'}><Link to="/contact">{children}<ArrowRight /></Link></Button>;
-}
-function Header() {
-  const [menu, setMenu] = useState(false);
-  const [search, setSearch] = useState(false);
-  const [query, setQuery] = useState('');
-  return <><header className="pm-header"><Link to="/product-page-master-template" aria-label="steelxdecor.in"><Wordmark /></Link><div className="pm-header-tools"><Button variant="ghost" size="icon" aria-label="Search products" title="Search products" onClick={() => setSearch(true)}><Search /></Button><Button asChild variant="ghost" size="icon"><Link to="/contact" aria-label="Contact our team" title="Contact our team"><User /></Link></Button><Button variant="ghost" size="icon" disabled aria-label="Shopping bag unavailable" title="Shopping is not enabled"><ShoppingCart /><span className="pm-bag-count">0</span></Button><Button variant="ghost" size="icon" aria-label="Open navigation" title="Navigation" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</Button></div>{menu && <nav className="pm-menu"><Link to="/product-page-master-template" onClick={() => setMenu(false)}>Product Page Master Template</Link><Link to="/contact">Contact Us</Link></nav>}</header><Dialog open={search} onOpenChange={setSearch}><DialogContent className="pm-dialog"><DialogTitle>Find your Aurelia</DialogTitle><input autoFocus aria-label="Search Aurelia collection" placeholder="Search the collection" value={query} onChange={e => setQuery(e.target.value)} className="pm-search-input" /><div className="pm-search-results">{[product.name, ...relatedProducts.map(p => p.name)].filter(name => name.toLowerCase().includes(query.toLowerCase())).map(name => <Button key={name} variant="ghost" onClick={() => { setSearch(false); document.getElementById(name === product.name ? 'product' : 'discover')?.scrollIntoView({ behavior: 'smooth' }); }}>{name}<ArrowRight /></Button>)}</div></DialogContent></Dialog></>;
 }
 
 function ProductOverview({ finish, setFinish }: { finish: number; setFinish: (index: number) => void }) {
@@ -103,5 +98,5 @@ function Discover() {
 
 export function ProductMaster() {
   const [finish, setFinish] = useState(0);
-  return <main className="product-master"><Header /><ProductOverview finish={finish} setFinish={setFinish} /><WhyAurelia /><MediaGallery /><section className="pm-section pm-motion-3d ad-vars"><Heading eyebrow="INTERACTIVE 3D" title="Rotate Aurelia in 3D" /><p className="pm-media-copy">Drag to turn the table, switch finishes, or pull it apart with the exploded view.</p><ProductViewer finish={finish} onFinishChange={setFinish} /></section><FinishPalette finish={finish} setFinish={setFinish} /><Specifications /><Applications /><Reviews /><Faq /><Discover /></main>;
+  return <main className="product-master"><SiteHeader /><ProductOverview finish={finish} setFinish={setFinish} /><WhyAurelia /><MediaGallery /><section className="pm-section pm-motion-3d ad-vars"><Heading eyebrow="INTERACTIVE 3D" title="Rotate Aurelia in 3D" /><p className="pm-media-copy">Drag to turn the table, switch finishes, or pull it apart with the exploded view.</p><ProductViewer finish={finish} onFinishChange={setFinish} /></section><FinishPalette finish={finish} setFinish={setFinish} /><Specifications /><Applications /><Reviews /><Faq /><Discover /></main>;
 }

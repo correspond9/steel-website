@@ -4,6 +4,7 @@ import { ArrowUpRight, ArrowRight, ChevronUp, ChevronDown, ChevronRight, Chevron
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { applicationTabs, categoryPhotos as p, comparisonMaterials, comparisonRows, processSteps, signatureFinishes, specColours, specifications, subcategories, tableFaqs } from '@/lib/category';
 import { Constellation } from '@/components/animation-demo';
+import { SiteHeader } from '@/components/site-header';
 
 function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -45,11 +46,7 @@ export function CategoryMaster() {
   const qualityIcons = [ShieldCheck, Slash, Droplet, Palette, Sparkles, Gem];
 
   return <main className="category-master">
-    <header className="cm-header">
-      <Brand />
-      <nav aria-label="Main"><Link to="/">Home</Link><button className="cm-on" onClick={() => go(5)}>Collections <ChevronDown /></button><Link to="/contact">Custom</Link><Link to="/projects">Projects</Link></nav>
-      <div className="cm-tools"><button aria-label="Search" onClick={() => go(5)}><Search /></button><button aria-label="Wishlist"><Heart /></button><button aria-label="Cart" onClick={() => setContact(true)}><ShoppingBag /></button></div>
-    </header>
+    <SiteHeader />
 
     {/* 01 Hero */}
     <section className="cm-hero" data-cm-section="1">

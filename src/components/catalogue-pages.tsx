@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { SiteHeader } from '@/components/site-header';
 import { ArrowRight, Clock, Download, CalendarDays, Gem, Layers, CircleDot, Globe, Search, User, Heart, ShoppingBag } from 'lucide-react';
 import { categoriesOf, collections, liveCategories, liveSubcategories, type CollectionSlug, type SitemapRow } from '@/lib/sitemap';
 import hero from '@/assets/collection-hero.jpg.asset.json';
@@ -31,9 +32,7 @@ function Reveal({ children, className = '', as: Tag = 'section' }: { children: R
 
 function Shell({ crumbs, children }: { crumbs: { label: string; href?: string }[]; children: React.ReactNode }) {
   return <main className="catalogue-pages">
-    <header className="cp-header"><a href="/" className="cp-brand">STEELX DÉCOR<small>SS PVD ARCHITECTURAL FURNITURE</small></a>
-      <nav aria-label="Main"><a href="/ss-pvd-furniture/tables">Tables</a><a href="/projects">Projects</a><a href="/contact">Contact</a></nav>
-      <div className="cp-icons" aria-hidden="true"><Search /><User /><Heart /><ShoppingBag /></div></header>
+    <SiteHeader />
     <nav className="cp-crumbs" aria-label="Breadcrumb">{crumbs.map((c, i) => <span key={c.label}>{i > 0 && ' / '}{c.href ? <a href={c.href}>{c.label}</a> : <b>{c.label}</b>}</span>)}</nav>
     {children}
     <footer className="cp-footer"><div><a href="/" className="cp-brand">STEELX DÉCOR<small>SS PVD ARCHITECTURAL FURNITURE</small></a></div>

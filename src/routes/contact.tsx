@@ -8,6 +8,7 @@ import heroImg from "@/assets/contact-hero.jpg.asset.json";
 import teamImg from "@/assets/contact-team.jpg.asset.json";
 import { FaqSection, HowWeWork, ProfessionalSupport, Showroom } from "@/components/contact-sections";
 import { FabricationMotionSection, HeroCanvas } from "@/components/animation-demo";
+import { SiteHeader } from "@/components/site-header";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -25,44 +26,6 @@ export const Route = createFileRoute("/contact")({
 
 const PHONE = "+91 98765 43210";
 const EMAIL = "contact@steelxdecor.com";
-const NAV = ["Home", "Collections", "Custom & Bespoke", "Projects", "About", "Contact Us"];
-
-function Logo() {
-  return (
-    <div className="flex items-center gap-3">
-      <svg viewBox="0 0 40 40" className="h-11 w-11 text-gold" aria-hidden>
-        <path d="M4 4 L18 20 L4 36 H10 L21 23 L32 36 H38 L24 20 L38 4 H32 L21 17 L10 4 Z" fill="currentColor" />
-      </svg>
-      <div className="leading-none">
-        <div className="font-display text-3xl text-gold-soft">SteelX Décor<sup className="text-xs">®</sup></div>
-        <div className="mt-1 text-center font-sans text-[11px] tracking-[0.3em] text-gold-soft/90">SS PVD FURNITURE</div>
-      </div>
-    </div>
-  );
-}
-
-function Header() {
-  return (
-    <header className="absolute inset-x-0 top-0 z-20 border-b border-gold/20 bg-ink/80 backdrop-blur-sm">
-      <div className="mx-auto flex h-[92px] max-w-[1600px] items-center justify-between gap-6 px-6 lg:px-14">
-        <div className="flex items-center gap-8">
-          <Logo />
-          <span className="hidden h-10 w-px bg-gold/40 lg:block" />
-        </div>
-        <nav className="hidden items-center gap-12 font-serif text-lg text-gold-soft/90 lg:flex">
-          {NAV.map((n) => (
-            <a key={n} href={n === "Contact Us" ? "#top" : "#"} className={`relative flex items-center gap-1 py-2 transition-colors hover:text-gold ${n === "Contact Us" ? "text-gold-soft after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-gold" : ""}`}>
-              {n}{n === "Collections" && <ChevronDown className="h-4 w-4" />}
-            </a>
-          ))}
-        </nav>
-        <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="flex items-center gap-3 rounded-sm border border-gold/60 px-6 py-3 font-serif text-lg text-gold-soft transition-colors hover:bg-gold/10">
-          <Phone className="h-5 w-5 text-gold" /> <span className="hidden sm:inline">{PHONE}</span>
-        </a>
-      </div>
-    </header>
-  );
-}
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
@@ -78,7 +41,7 @@ function Hero() {
       <img src={heroImg.url} alt="Gold SS PVD dining table in a luxury interior" className="animate-slow-zoom absolute inset-0 h-full w-full object-cover object-right" />
       <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/70 to-transparent" />
       <div className="ad-vars" style={{ position: "absolute", inset: 0, opacity: 0.35 }} aria-hidden="true"><HeroCanvas /></div>
-      <div className="relative z-10 mx-auto max-w-[1600px] px-6 pt-[250px] lg:px-[75px]">
+      <div className="relative z-10 mx-auto max-w-[1600px] px-6 pt-[110px] lg:px-[75px]">
         <Eyebrow>GET IN TOUCH</Eyebrow>
         <h1 className="animate-rise mt-6 font-display text-7xl font-medium text-gold-soft [animation-delay:120ms] md:text-[110px] md:leading-none">Contact Us</h1>
         <p className="animate-rise mt-8 max-w-[580px] font-serif text-xl leading-relaxed text-gold-soft/90 [animation-delay:240ms] md:text-[22px]">
@@ -199,7 +162,7 @@ function TalkToTeam() {
 function ContactPage() {
   return (
     <main className="bg-ink">
-      <Header />
+      <SiteHeader />
       <Hero />
       <TalkToTeam />
       <div className="ad-vars"><FabricationMotionSection /></div>
