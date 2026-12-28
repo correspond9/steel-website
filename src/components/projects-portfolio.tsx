@@ -4,12 +4,13 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { completedProjects, projectPhotos as photos, projectStatistics } from '@/lib/projects';
 import { Gauge } from '@/components/animation-demo';
+import { SiteHeader } from '@/components/home-live';
 
 /* Our Projects — rebuilt from the live steeldecor.co.in/our-projects page in the
    premium portfolio look. Project names and photographs are kept as separate
    groups: we do not caption any photo as belonging to a specific project. */
 
-function Brand() { return <div className="pp-brand">STEELX DÉCOR<sup>®</sup><small>SS PVD ARCHITECTURAL FURNITURE</small></div>; }
+
 function Eyebrow({ children }: { children: ReactNode }) { return <div className="pp-eyebrow">{children}<span /></div>; }
 function Heading({ eyebrow, children, description }: { eyebrow: string; children: ReactNode; description?: string }) { return <div className="pp-heading"><div><Eyebrow>{eyebrow}</Eyebrow><h2>{children}</h2></div>{description && <p>{description}</p>}</div>; }
 function Action({ children, onClick, gold = false, disabled = false }: { children: ReactNode; onClick?: () => void; gold?: boolean; disabled?: boolean }) { return <Button variant="ghost" className={`pp-action ${gold ? 'gold-button' : 'pp-outline'}`} onClick={onClick} disabled={disabled} title={disabled ? 'Catalogue file has not been supplied' : undefined}>{children}<ArrowRight /></Button>; }
@@ -33,7 +34,8 @@ export function ProjectsPortfolio() {
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   const testimonials = [photos.testimonial, photos.lounge, photos.residence];
   return <main className="projects-portfolio">
-    <section className="pp-hero pp-band"><img className="pp-hero-photo" src="/images/project-finastra-1.jpg" alt="Bespoke metalwork interior by Steel Decor" /><div className="pp-inner"><Brand /><div className="pp-hero-copy"><Eyebrow>PROJECTS & PORTFOLIO</Eyebrow><h1>Our Projects<br /><em>It is our work that makes us stand out.</em></h1><span className="pp-short-line" /><p>Bespoke metal fabrication for corporate offices, commercial spaces and residences — from Mumbai to Hyderabad and Pune.</p><Action gold onClick={() => scrollTo('past-projects')}>Explore Signature Projects</Action></div></div></section>
+    <SiteHeader />
+    <section className="pp-hero pp-band"><img className="pp-hero-photo" src="/images/project-finastra-1.jpg" alt="Bespoke metalwork interior by Steel Decor" /><div className="pp-inner"><div className="pp-hero-copy"><Eyebrow>PROJECTS & PORTFOLIO</Eyebrow><h1>Our Projects<br /><em>It is our work that makes us stand out.</em></h1><span className="pp-short-line" /><p>Bespoke metal fabrication for corporate offices, commercial spaces and residences — from Mumbai to Hyderabad and Pune.</p><Action gold onClick={() => scrollTo('past-projects')}>Explore Signature Projects</Action></div></div></section>
 
     <section className="pp-band" id="past-projects"><div className="pp-inner">
       <Heading eyebrow="PAST PROJECTS" description="A selection of the companies and spaces we have built for over the years.">Our Work, <em>By Name.</em></Heading>
