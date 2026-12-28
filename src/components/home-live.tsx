@@ -23,7 +23,6 @@ function Hero() {
           <a className="hl-btn-gold" href="/contact#enquiry">Start Project <ArrowRight size={17} /></a>
           <a className="hl-btn-ghost" href="/projects">View Portfolio</a>
         </div>
-        <p className="hl-hero-hint">Move your mouse — the metal particles react · Click the scene to replay</p>
       </div>
     </section>
   );

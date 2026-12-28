@@ -206,6 +206,11 @@ _Last updated: 2026-12-08_
 - Done: Contact rebuilt as one balanced two-column block inside a 1300px centred container — left: eyebrow, heading, lead, "Direct Lines" 2×2 cards (Email, Phone, WhatsApp, LinkedIn) + Mumbai note; right: "Write to us" form aligned to the top of the heading (name + email side by side, requirements, send, success state). Breakpoints at ≤980px (single column) and ≤560px (single-column cards and form rows). Contact and About `Reveal` wrappers now render content visible immediately (no JS-gated opacity; motion stays in gauges, hover states, canvas).
 - Verification: build passes, tests 29/29. Headless Chrome captures: Contact at 1920×1080 and 1440×900 (balanced, form top-right), 500×844 (single column, hamburger header), About at 1920×1080 fully visible. Also audited Home, About, Projects, Tables and Product at 1920×1080 — layouts hold. Committed locally only — NOT pushed.
 
+## Update — home hint removed; footer laid out across the page (2026-12-28, local only)
+- User: remove "Move your mouse — the metal particles react · Click the scene to replay" line from home; footer on About/Contact occupied only the left side leaving middle/right blank — check/fix layout.
+- Done: hint paragraph removed from the home hero. `SiteFooter` rebuilt as a 3-column grid inside a centred 1300px container — brand block (logo + tagline), "Explore" nav links, "Contact" (email + phone) — with the copyright line spanning the full width beneath; stacks to 2 columns (brand full-width) at ≤820px.
+- Verification: build passes, tests 29/29. Headless Chrome: home at 1920×1080 shows no hint; Contact at 1920×1200 footer columns at x=32/556/893 inside 1300px with copyright spanning 1236px; DOM measurements identical on About and Contact. Committed locally only — NOT pushed.
+
 ## Update — demo feedback round 3: gauge ring curve crooked (2026-12-28)
 - User feedback: motion/particles good, but the circular path curve is crooked; asked to verify fixes before reporting them working.
 - Cause: grains were offset radially by a per-grain sine wobble (±1.6px), twinkle also varied grain size, and the pulse/shadow strokes were wide — the ring edge scalloped/wandered instead of following the true arc stroke.

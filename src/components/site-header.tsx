@@ -32,17 +32,24 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="hl-footer">
-      <a href="/" className="hl-logo hl-logo-footer" aria-label="Steel Decor — home">
-        <img src="/images/steel-decor-logo.png" alt="Steel Decor" />
-      </a>
-      <p>Reach out for custom metalwork solutions.</p>
-      <nav aria-label="Footer">
-        {LINKS.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}
-      </nav>
-      <p className="hl-footer-contact">
-        <a href="mailto:k.dodia@steeldecor.co.in">k.dodia@steeldecor.co.in</a> · <a href="tel:+919867447907">+91 9867447907</a>
-      </p>
-      <p className="hl-copyright">Steel Decor © 2026. All rights reserved.</p>
+      <div className="hl-footer-inner">
+        <div className="hl-footer-brand">
+          <a href="/" className="hl-logo hl-logo-footer" aria-label="Steel Decor — home">
+            <img src="/images/steel-decor-logo.png" alt="Steel Decor" />
+          </a>
+          <p>Reach out for custom metalwork solutions.</p>
+        </div>
+        <nav className="hl-footer-nav" aria-label="Footer">
+          <b>Explore</b>
+          {LINKS.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}
+        </nav>
+        <div className="hl-footer-contact">
+          <b>Contact</b>
+          <a href="mailto:k.dodia@steeldecor.co.in">k.dodia@steeldecor.co.in</a>
+          <a href="tel:+919867447907">+91 9867447907</a>
+        </div>
+        <p className="hl-copyright">Steel Decor © 2026. All rights reserved.</p>
+      </div>
     </footer>
   );
 }
