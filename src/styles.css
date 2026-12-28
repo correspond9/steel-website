@@ -733,3 +733,17 @@ a.ad-btn-gold,a.ad-btn-ghost{text-decoration:none;display:inline-block}
 .al-cta p{color:var(--ad-muted);max-width:560px;margin:0 auto 24px;line-height:1.65}
 @media(max-width:900px){.al-hero-grid,.al-mv-grid{grid-template-columns:1fr}.al-team-grid{grid-template-columns:minmax(0,420px)}}
 @media(max-width:520px){.al-stats .ad-gauge canvas{height:120px}.al-stats{gap:8px}}
+
+/* projects: name list + unlabelled gallery (no photo-to-project claims) */
+.pp-name-list{margin-top:30px;border-top:1px solid rgba(212,175,55,.25)}
+.pp-name-row{display:flex;align-items:baseline;gap:22px;padding:22px 10px;border-bottom:1px solid rgba(212,175,55,.18);transition:background .3s,padding-left .3s}
+.pp-name-row:hover{background:rgba(212,175,55,.06);padding-left:22px}
+.pp-name-index{font-family:var(--font-display,serif);font-size:15px;color:#c8a44a;letter-spacing:.08em}
+.pp-name-row h3{font-family:var(--font-display,serif);font-weight:500;font-size:clamp(24px,3vw,38px);margin:0;color:#f3e9c8}
+.pp-name-city{margin-left:auto;color:#c8a44a;font-size:14px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.pp-gallery-grid{columns:3;column-gap:16px;margin-top:28px}
+.pp-gallery-item{margin:0 0 16px;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,.22);break-inside:avoid}
+.pp-gallery-item img{width:100%;display:block;transition:transform .8s ease}
+.pp-gallery-item:hover img{transform:scale(1.05)}
+@media(max-width:900px){.pp-gallery-grid{columns:2}}
+@media(max-width:540px){.pp-gallery-grid{columns:1}.pp-name-city{font-size:12px}}
