@@ -47,7 +47,7 @@ export function CategoryMaster() {
   return <main className="category-master">
     <header className="cm-header">
       <Brand />
-      <nav aria-label="Main"><Link to="/">Home</Link><button className="cm-on" onClick={() => go(5)}>Collections <ChevronDown /></button><Link to="/about-us">Custom</Link><Link to="/projects">Projects</Link><Link to="/about-us">About</Link></nav>
+      <nav aria-label="Main"><Link to="/">Home</Link><button className="cm-on" onClick={() => go(5)}>Collections <ChevronDown /></button><Link to="/contact">Custom</Link><Link to="/projects">Projects</Link></nav>
       <div className="cm-tools"><button aria-label="Search" onClick={() => go(5)}><Search /></button><button aria-label="Wishlist"><Heart /></button><button aria-label="Cart" onClick={() => setContact(true)}><ShoppingBag /></button></div>
     </header>
 

@@ -523,14 +523,14 @@ export function ProductViewer({ finish: finishProp, onFinishChange }: { finish?:
 /* Real Tables subcategories from src/lib/sitemap.ts — clicking a node opens that subcategory page. */
 const SUBS = [
   { name: 'Dining Tables', label: 'Dining', designs: '50 designs · DT · live master page', path: '/ss-pvd-furniture/tables/dining-tables' },
-  { name: 'Centre & Coffee Tables', label: 'Centre & Coffee', designs: '50 designs · CT', path: '/ss-pvd-furniture/tables/centre-coffee-tables' },
-  { name: 'Console Tables', label: 'Console', designs: '50 designs · CN', path: '/ss-pvd-furniture/tables/console-tables' },
-  { name: 'Side & End Tables', label: 'Side & End', designs: '50 designs · SE', path: '/ss-pvd-furniture/tables/side-end-tables' },
-  { name: 'Nesting Tables', label: 'Nesting', designs: '50 designs · NT', path: '/ss-pvd-furniture/tables/nesting-tables' },
-  { name: 'Bedside Tables', label: 'Bedside', designs: '50 designs · BS', path: '/ss-pvd-furniture/tables/bedside-tables' },
-  { name: 'Dressing Tables', label: 'Dressing', designs: '50 designs · DR', path: '/ss-pvd-furniture/tables/dressing-tables' },
-  { name: 'Bar Tables', label: 'Bar', designs: '50 designs · BT', path: '/ss-pvd-furniture/tables/bar-tables' },
-  { name: 'Office & Meeting Tables', label: 'Office & Meeting', designs: '50 designs · OM', path: '/ss-pvd-furniture/tables/office-meeting-tables' },
+  { name: 'Centre & Coffee Tables', label: 'Centre & Coffee', designs: '50 designs · CT', path: '' },
+  { name: 'Console Tables', label: 'Console', designs: '50 designs · CN', path: '' },
+  { name: 'Side & End Tables', label: 'Side & End', designs: '50 designs · SE', path: '' },
+  { name: 'Nesting Tables', label: 'Nesting', designs: '50 designs · NT', path: '' },
+  { name: 'Bedside Tables', label: 'Bedside', designs: '50 designs · BS', path: '' },
+  { name: 'Dressing Tables', label: 'Dressing', designs: '50 designs · DR', path: '' },
+  { name: 'Bar Tables', label: 'Bar', designs: '50 designs · BT', path: '' },
+  { name: 'Office & Meeting Tables', label: 'Office & Meeting', designs: '50 designs · OM', path: '' },
 ];
 export type ConstellationItem = { name: string; label: string; designs: string; path: string };
 export function Constellation({ items = SUBS, hubLabel = 'TABLES' }: { items?: ConstellationItem[]; hubLabel?: string }) {
@@ -608,7 +608,7 @@ export function Constellation({ items = SUBS, hubLabel = 'TABLES' }: { items?: C
       <div className="ad-selected-card">
         <b>{current.name}</b>
         <span>{current.designs}</span>
-        <a className="ad-card-link" href={current.path}>Open {current.name} page →</a>
+        {current.path && <a className="ad-card-link" href={current.path}>Open {current.name} page →</a>}
       </div>
       <div className="ad-chips">
         {items.map((s, i) => (
@@ -1013,7 +1013,7 @@ export function ConstellationDemoPage() {
       <section className="ad-section">
         <p className="ad-eyebrow">04 · CONSTELLATION NAVIGATION</p>
         <h2>Collections as a network of light.</h2>
-        <p className="ad-section-lead">The nine real Tables subcategories orbit the Tables hub, pulses of light travel along gold links. Click a node, then <b>Open page</b> in its card to go to that real subcategory page on the site.</p>
+        <p className="ad-section-lead">The nine real Tables subcategories orbit the Tables hub, pulses of light travel along gold links. Click a node to select it — Dining Tables opens its live subcategory page.</p>
         <Constellation />
       </section>
     </DemoShell>

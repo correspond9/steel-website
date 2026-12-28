@@ -1,11 +1,11 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
-import { ComingSoonSubcategory, NotFoundCatalogue } from '@/components/catalogue-pages';
+import { NotFoundCatalogue } from '@/components/catalogue-pages';
 import { SubcategoryMaster } from '@/components/subcategory-master';
-import { getDesigns } from '@/lib/catalogue-products.functions';
-import { findSubcategory, liveSubcategories } from '@/lib/sitemap';
+import { findSubcategory } from '@/lib/sitemap';
 
 export const Route = createFileRoute('/ss-pvd-furniture/$category/$sub/')({
-  loader: async ({ params }) => { const row = findSubcategory('ss-pvd-furniture', params.category, params.sub); if (!row) throw notFound(); const designs = await getDesigns({ data: { path: `ss-pvd-furniture/${params.category}/${params.sub}` } }); return { row, designs }; },
+  // Only the live Dining Tables subcategory page is kept in this deployment.
+  loader: async ({ params }) => { if (params.category !== 'tables' || params.sub !== 'dining-tables') throw notFound(); const row = findSubcategory('ss-pvd-furniture', params.category, params.sub); if (!row) throw notFound(); return { row }; },
   head: ({ loaderData }) => ({ meta: loaderData ? [{ title: `${loaderData.row.name} | SteelX Décor` }, { name: 'description', content: `${loaderData.row.name} in SS PVD by SteelX Décor.` }] : [{ title: 'Not found | SteelX Décor' }, { name: 'robots', content: 'noindex' }] }),
   component: Page,
   notFoundComponent: NotFoundCatalogue,
@@ -13,7 +13,5 @@ export const Route = createFileRoute('/ss-pvd-furniture/$category/$sub/')({
 });
 
 function Page() {
-  const { row, designs } = Route.useLoaderData();
-  if (liveSubcategories.includes(`ss-pvd-furniture/${row.categorySlug}/${row.slug}`)) return <SubcategoryMaster />;
-  return <ComingSoonSubcategory row={row} designs={designs} />;
+  return <SubcategoryMaster />;
 }

@@ -33,7 +33,7 @@ export function SubcategoryMaster() {
   return <main className="subcategory-master">
     <header className="sc-header">
       <div className="sc-brand">STEELX DÉCOR<sup>®</sup><small>SS PVD ARCHITECTURAL FURNITURE</small></div>
-      <nav aria-label="Main"><Link to="/product-page-master-template">Products <ChevronDown /></Link><a href="/ss-pvd-furniture">Collections</a><Link to="/projects">Applications <ChevronDown /></Link><Link to="/about-us">Customisation</Link><Link to="/contact">Resources <ChevronDown /></Link><Link to="/about-us">About</Link></nav>
+      <nav aria-label="Main"><Link to="/product-page-master-template">Products <ChevronDown /></Link><Link to="/ss-pvd-furniture/tables">Collections</Link><Link to="/projects">Applications <ChevronDown /></Link><Link to="/contact">Customisation</Link><Link to="/contact">Resources <ChevronDown /></Link></nav>
       <div className="sc-tools"><button aria-label="Search" onClick={toShop}><Search /></button><button aria-label="Saved"><Bookmark /></button></div>
     </header>
 

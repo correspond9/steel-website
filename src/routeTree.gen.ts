@@ -10,12 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as DiningTablesRouteImport } from './routes/dining-tables'
 import { Route as ProductPageMasterTemplateRouteImport } from './routes/product-page-master-template'
 import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as TablesRouteImport } from './routes/tables'
 import { Route as AnimationPreviewIndexRouteImport } from './routes/animation-preview.index'
 import { Route as AnimationPreviewConstellationRouteImport } from './routes/animation-preview.constellation'
 import { Route as AnimationPreviewFabricationRouteImport } from './routes/animation-preview.fabrication'
@@ -23,33 +20,17 @@ import { Route as AnimationPreviewGaugesRouteImport } from './routes/animation-p
 import { Route as AnimationPreviewHeroRouteImport } from './routes/animation-preview.hero'
 import { Route as AnimationPreviewMapRouteImport } from './routes/animation-preview.map'
 import { Route as AnimationPreviewProduct3dRouteImport } from './routes/animation-preview.product-3d'
-import { Route as SsPvdArchitecturalIndexRouteImport } from './routes/ss-pvd-architectural.index'
-import { Route as SsPvdFurnitureIndexRouteImport } from './routes/ss-pvd-furniture.index'
-import { Route as SsPvdArchitecturalCategoryIndexRouteImport } from './routes/ss-pvd-architectural.$category.index'
 import { Route as SsPvdFurnitureCategoryIndexRouteImport } from './routes/ss-pvd-furniture.$category.index'
-import { Route as SsPvdArchitecturalCategorySubIndexRouteImport } from './routes/ss-pvd-architectural.$category.$sub.index'
-import { Route as SsPvdArchitecturalCategorySubProductRouteImport } from './routes/ss-pvd-architectural.$category.$sub.$product'
 import { Route as SsPvdFurnitureCategorySubIndexRouteImport } from './routes/ss-pvd-furniture.$category.$sub.index'
-import { Route as SsPvdFurnitureCategorySubProductRouteImport } from './routes/ss-pvd-furniture.$category.$sub.$product'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutUsRoute = AboutUsRouteImport.update({
-  id: '/about-us',
-  path: '/about-us',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DiningTablesRoute = DiningTablesRouteImport.update({
-  id: '/dining-tables',
-  path: '/dining-tables',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductPageMasterTemplateRoute =
@@ -61,11 +42,6 @@ const ProductPageMasterTemplateRoute =
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TablesRoute = TablesRouteImport.update({
-  id: '/tables',
-  path: '/tables',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnimationPreviewIndexRoute = AnimationPreviewIndexRouteImport.update({
@@ -106,38 +82,10 @@ const AnimationPreviewProduct3dRoute =
     path: '/animation-preview/product-3d',
     getParentRoute: () => rootRouteImport,
   } as any)
-const SsPvdArchitecturalIndexRoute = SsPvdArchitecturalIndexRouteImport.update({
-  id: '/ss-pvd-architectural/',
-  path: '/ss-pvd-architectural/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SsPvdFurnitureIndexRoute = SsPvdFurnitureIndexRouteImport.update({
-  id: '/ss-pvd-furniture/',
-  path: '/ss-pvd-furniture/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SsPvdArchitecturalCategoryIndexRoute =
-  SsPvdArchitecturalCategoryIndexRouteImport.update({
-    id: '/ss-pvd-architectural/$category/',
-    path: '/ss-pvd-architectural/$category/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const SsPvdFurnitureCategoryIndexRoute =
   SsPvdFurnitureCategoryIndexRouteImport.update({
     id: '/ss-pvd-furniture/$category/',
     path: '/ss-pvd-furniture/$category/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SsPvdArchitecturalCategorySubIndexRoute =
-  SsPvdArchitecturalCategorySubIndexRouteImport.update({
-    id: '/ss-pvd-architectural/$category/$sub/',
-    path: '/ss-pvd-architectural/$category/$sub/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SsPvdArchitecturalCategorySubProductRoute =
-  SsPvdArchitecturalCategorySubProductRouteImport.update({
-    id: '/ss-pvd-architectural/$category/$sub/$product',
-    path: '/ss-pvd-architectural/$category/$sub/$product',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SsPvdFurnitureCategorySubIndexRoute =
@@ -146,21 +94,12 @@ const SsPvdFurnitureCategorySubIndexRoute =
     path: '/ss-pvd-furniture/$category/$sub/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const SsPvdFurnitureCategorySubProductRoute =
-  SsPvdFurnitureCategorySubProductRouteImport.update({
-    id: '/ss-pvd-furniture/$category/$sub/$product',
-    path: '/ss-pvd-furniture/$category/$sub/$product',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
-  '/dining-tables': typeof DiningTablesRoute
   '/product-page-master-template': typeof ProductPageMasterTemplateRoute
   '/projects': typeof ProjectsRoute
-  '/tables': typeof TablesRoute
   '/animation-preview/constellation': typeof AnimationPreviewConstellationRoute
   '/animation-preview/fabrication': typeof AnimationPreviewFabricationRoute
   '/animation-preview/gauges': typeof AnimationPreviewGaugesRoute
@@ -168,23 +107,14 @@ export interface FileRoutesByFullPath {
   '/animation-preview/map': typeof AnimationPreviewMapRoute
   '/animation-preview/product-3d': typeof AnimationPreviewProduct3dRoute
   '/animation-preview/': typeof AnimationPreviewIndexRoute
-  '/ss-pvd-architectural/': typeof SsPvdArchitecturalIndexRoute
-  '/ss-pvd-furniture/': typeof SsPvdFurnitureIndexRoute
-  '/ss-pvd-architectural/$category/': typeof SsPvdArchitecturalCategoryIndexRoute
   '/ss-pvd-furniture/$category/': typeof SsPvdFurnitureCategoryIndexRoute
-  '/ss-pvd-architectural/$category/$sub/$product': typeof SsPvdArchitecturalCategorySubProductRoute
-  '/ss-pvd-furniture/$category/$sub/$product': typeof SsPvdFurnitureCategorySubProductRoute
-  '/ss-pvd-architectural/$category/$sub/': typeof SsPvdArchitecturalCategorySubIndexRoute
   '/ss-pvd-furniture/$category/$sub/': typeof SsPvdFurnitureCategorySubIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
-  '/dining-tables': typeof DiningTablesRoute
   '/product-page-master-template': typeof ProductPageMasterTemplateRoute
   '/projects': typeof ProjectsRoute
-  '/tables': typeof TablesRoute
   '/animation-preview/constellation': typeof AnimationPreviewConstellationRoute
   '/animation-preview/fabrication': typeof AnimationPreviewFabricationRoute
   '/animation-preview/gauges': typeof AnimationPreviewGaugesRoute
@@ -192,24 +122,15 @@ export interface FileRoutesByTo {
   '/animation-preview/map': typeof AnimationPreviewMapRoute
   '/animation-preview/product-3d': typeof AnimationPreviewProduct3dRoute
   '/animation-preview': typeof AnimationPreviewIndexRoute
-  '/ss-pvd-architectural': typeof SsPvdArchitecturalIndexRoute
-  '/ss-pvd-furniture': typeof SsPvdFurnitureIndexRoute
-  '/ss-pvd-architectural/$category': typeof SsPvdArchitecturalCategoryIndexRoute
   '/ss-pvd-furniture/$category': typeof SsPvdFurnitureCategoryIndexRoute
-  '/ss-pvd-architectural/$category/$sub/$product': typeof SsPvdArchitecturalCategorySubProductRoute
-  '/ss-pvd-furniture/$category/$sub/$product': typeof SsPvdFurnitureCategorySubProductRoute
-  '/ss-pvd-architectural/$category/$sub': typeof SsPvdArchitecturalCategorySubIndexRoute
   '/ss-pvd-furniture/$category/$sub': typeof SsPvdFurnitureCategorySubIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
-  '/dining-tables': typeof DiningTablesRoute
   '/product-page-master-template': typeof ProductPageMasterTemplateRoute
   '/projects': typeof ProjectsRoute
-  '/tables': typeof TablesRoute
   '/animation-preview/constellation': typeof AnimationPreviewConstellationRoute
   '/animation-preview/fabrication': typeof AnimationPreviewFabricationRoute
   '/animation-preview/gauges': typeof AnimationPreviewGaugesRoute
@@ -217,25 +138,16 @@ export interface FileRoutesById {
   '/animation-preview/map': typeof AnimationPreviewMapRoute
   '/animation-preview/product-3d': typeof AnimationPreviewProduct3dRoute
   '/animation-preview/': typeof AnimationPreviewIndexRoute
-  '/ss-pvd-architectural/': typeof SsPvdArchitecturalIndexRoute
-  '/ss-pvd-furniture/': typeof SsPvdFurnitureIndexRoute
-  '/ss-pvd-architectural/$category/': typeof SsPvdArchitecturalCategoryIndexRoute
   '/ss-pvd-furniture/$category/': typeof SsPvdFurnitureCategoryIndexRoute
-  '/ss-pvd-architectural/$category/$sub/$product': typeof SsPvdArchitecturalCategorySubProductRoute
-  '/ss-pvd-furniture/$category/$sub/$product': typeof SsPvdFurnitureCategorySubProductRoute
-  '/ss-pvd-architectural/$category/$sub/': typeof SsPvdArchitecturalCategorySubIndexRoute
   '/ss-pvd-furniture/$category/$sub/': typeof SsPvdFurnitureCategorySubIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/about-us'
     | '/contact'
-    | '/dining-tables'
     | '/product-page-master-template'
     | '/projects'
-    | '/tables'
     | '/animation-preview/constellation'
     | '/animation-preview/fabrication'
     | '/animation-preview/gauges'
@@ -243,23 +155,14 @@ export interface FileRouteTypes {
     | '/animation-preview/map'
     | '/animation-preview/product-3d'
     | '/animation-preview/'
-    | '/ss-pvd-architectural/'
-    | '/ss-pvd-furniture/'
-    | '/ss-pvd-architectural/$category/'
     | '/ss-pvd-furniture/$category/'
-    | '/ss-pvd-architectural/$category/$sub/$product'
-    | '/ss-pvd-furniture/$category/$sub/$product'
-    | '/ss-pvd-architectural/$category/$sub/'
     | '/ss-pvd-furniture/$category/$sub/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/about-us'
     | '/contact'
-    | '/dining-tables'
     | '/product-page-master-template'
     | '/projects'
-    | '/tables'
     | '/animation-preview/constellation'
     | '/animation-preview/fabrication'
     | '/animation-preview/gauges'
@@ -267,23 +170,14 @@ export interface FileRouteTypes {
     | '/animation-preview/map'
     | '/animation-preview/product-3d'
     | '/animation-preview'
-    | '/ss-pvd-architectural'
-    | '/ss-pvd-furniture'
-    | '/ss-pvd-architectural/$category'
     | '/ss-pvd-furniture/$category'
-    | '/ss-pvd-architectural/$category/$sub/$product'
-    | '/ss-pvd-furniture/$category/$sub/$product'
-    | '/ss-pvd-architectural/$category/$sub'
     | '/ss-pvd-furniture/$category/$sub'
   id:
     | '__root__'
     | '/'
-    | '/about-us'
     | '/contact'
-    | '/dining-tables'
     | '/product-page-master-template'
     | '/projects'
-    | '/tables'
     | '/animation-preview/constellation'
     | '/animation-preview/fabrication'
     | '/animation-preview/gauges'
@@ -291,24 +185,15 @@ export interface FileRouteTypes {
     | '/animation-preview/map'
     | '/animation-preview/product-3d'
     | '/animation-preview/'
-    | '/ss-pvd-architectural/'
-    | '/ss-pvd-furniture/'
-    | '/ss-pvd-architectural/$category/'
     | '/ss-pvd-furniture/$category/'
-    | '/ss-pvd-architectural/$category/$sub/$product'
-    | '/ss-pvd-furniture/$category/$sub/$product'
-    | '/ss-pvd-architectural/$category/$sub/'
     | '/ss-pvd-furniture/$category/$sub/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutUsRoute: typeof AboutUsRoute
   ContactRoute: typeof ContactRoute
-  DiningTablesRoute: typeof DiningTablesRoute
   ProductPageMasterTemplateRoute: typeof ProductPageMasterTemplateRoute
   ProjectsRoute: typeof ProjectsRoute
-  TablesRoute: typeof TablesRoute
   AnimationPreviewConstellationRoute: typeof AnimationPreviewConstellationRoute
   AnimationPreviewFabricationRoute: typeof AnimationPreviewFabricationRoute
   AnimationPreviewGaugesRoute: typeof AnimationPreviewGaugesRoute
@@ -316,13 +201,7 @@ export interface RootRouteChildren {
   AnimationPreviewMapRoute: typeof AnimationPreviewMapRoute
   AnimationPreviewProduct3dRoute: typeof AnimationPreviewProduct3dRoute
   AnimationPreviewIndexRoute: typeof AnimationPreviewIndexRoute
-  SsPvdArchitecturalIndexRoute: typeof SsPvdArchitecturalIndexRoute
-  SsPvdFurnitureIndexRoute: typeof SsPvdFurnitureIndexRoute
-  SsPvdArchitecturalCategoryIndexRoute: typeof SsPvdArchitecturalCategoryIndexRoute
   SsPvdFurnitureCategoryIndexRoute: typeof SsPvdFurnitureCategoryIndexRoute
-  SsPvdArchitecturalCategorySubProductRoute: typeof SsPvdArchitecturalCategorySubProductRoute
-  SsPvdFurnitureCategorySubProductRoute: typeof SsPvdFurnitureCategorySubProductRoute
-  SsPvdArchitecturalCategorySubIndexRoute: typeof SsPvdArchitecturalCategorySubIndexRoute
   SsPvdFurnitureCategorySubIndexRoute: typeof SsPvdFurnitureCategorySubIndexRoute
 }
 
@@ -335,25 +214,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about-us': {
-      id: '/about-us'
-      path: '/about-us'
-      fullPath: '/about-us'
-      preLoaderRoute: typeof AboutUsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dining-tables': {
-      id: '/dining-tables'
-      path: '/dining-tables'
-      fullPath: '/dining-tables'
-      preLoaderRoute: typeof DiningTablesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/product-page-master-template': {
@@ -368,13 +233,6 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tables': {
-      id: '/tables'
-      path: '/tables'
-      fullPath: '/tables'
-      preLoaderRoute: typeof TablesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/animation-preview/': {
@@ -426,46 +284,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnimationPreviewProduct3dRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ss-pvd-architectural/': {
-      id: '/ss-pvd-architectural/'
-      path: '/ss-pvd-architectural'
-      fullPath: '/ss-pvd-architectural/'
-      preLoaderRoute: typeof SsPvdArchitecturalIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ss-pvd-furniture/': {
-      id: '/ss-pvd-furniture/'
-      path: '/ss-pvd-furniture'
-      fullPath: '/ss-pvd-furniture/'
-      preLoaderRoute: typeof SsPvdFurnitureIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ss-pvd-architectural/$category/': {
-      id: '/ss-pvd-architectural/$category/'
-      path: '/ss-pvd-architectural/$category'
-      fullPath: '/ss-pvd-architectural/$category/'
-      preLoaderRoute: typeof SsPvdArchitecturalCategoryIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/ss-pvd-furniture/$category/': {
       id: '/ss-pvd-furniture/$category/'
       path: '/ss-pvd-furniture/$category'
       fullPath: '/ss-pvd-furniture/$category/'
       preLoaderRoute: typeof SsPvdFurnitureCategoryIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ss-pvd-architectural/$category/$sub/': {
-      id: '/ss-pvd-architectural/$category/$sub/'
-      path: '/ss-pvd-architectural/$category/$sub'
-      fullPath: '/ss-pvd-architectural/$category/$sub/'
-      preLoaderRoute: typeof SsPvdArchitecturalCategorySubIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ss-pvd-architectural/$category/$sub/$product': {
-      id: '/ss-pvd-architectural/$category/$sub/$product'
-      path: '/ss-pvd-architectural/$category/$sub/$product'
-      fullPath: '/ss-pvd-architectural/$category/$sub/$product'
-      preLoaderRoute: typeof SsPvdArchitecturalCategorySubProductRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ss-pvd-furniture/$category/$sub/': {
@@ -475,24 +298,14 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SsPvdFurnitureCategorySubIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ss-pvd-furniture/$category/$sub/$product': {
-      id: '/ss-pvd-furniture/$category/$sub/$product'
-      path: '/ss-pvd-furniture/$category/$sub/$product'
-      fullPath: '/ss-pvd-furniture/$category/$sub/$product'
-      preLoaderRoute: typeof SsPvdFurnitureCategorySubProductRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutUsRoute: AboutUsRoute,
   ContactRoute: ContactRoute,
-  DiningTablesRoute: DiningTablesRoute,
   ProductPageMasterTemplateRoute: ProductPageMasterTemplateRoute,
   ProjectsRoute: ProjectsRoute,
-  TablesRoute: TablesRoute,
   AnimationPreviewConstellationRoute: AnimationPreviewConstellationRoute,
   AnimationPreviewFabricationRoute: AnimationPreviewFabricationRoute,
   AnimationPreviewGaugesRoute: AnimationPreviewGaugesRoute,
@@ -500,15 +313,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnimationPreviewMapRoute: AnimationPreviewMapRoute,
   AnimationPreviewProduct3dRoute: AnimationPreviewProduct3dRoute,
   AnimationPreviewIndexRoute: AnimationPreviewIndexRoute,
-  SsPvdArchitecturalIndexRoute: SsPvdArchitecturalIndexRoute,
-  SsPvdFurnitureIndexRoute: SsPvdFurnitureIndexRoute,
-  SsPvdArchitecturalCategoryIndexRoute: SsPvdArchitecturalCategoryIndexRoute,
   SsPvdFurnitureCategoryIndexRoute: SsPvdFurnitureCategoryIndexRoute,
-  SsPvdArchitecturalCategorySubProductRoute:
-    SsPvdArchitecturalCategorySubProductRoute,
-  SsPvdFurnitureCategorySubProductRoute: SsPvdFurnitureCategorySubProductRoute,
-  SsPvdArchitecturalCategorySubIndexRoute:
-    SsPvdArchitecturalCategorySubIndexRoute,
   SsPvdFurnitureCategorySubIndexRoute: SsPvdFurnitureCategorySubIndexRoute,
 }
 export const routeTree = rootRouteImport

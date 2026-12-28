@@ -32,13 +32,13 @@ function Reveal({ children, className = '', as: Tag = 'section' }: { children: R
 function Shell({ crumbs, children }: { crumbs: { label: string; href?: string }[]; children: React.ReactNode }) {
   return <main className="catalogue-pages">
     <header className="cp-header"><a href="/" className="cp-brand">STEELX DÉCOR<small>SS PVD ARCHITECTURAL FURNITURE</small></a>
-      <nav aria-label="Main"><a href="/ss-pvd-furniture">Furniture</a><a href="/ss-pvd-architectural">Architectural</a><a href="/projects">Projects</a><a href="/about-us">About</a><a href="/contact">Contact</a></nav>
+      <nav aria-label="Main"><a href="/ss-pvd-furniture/tables">Tables</a><a href="/projects">Projects</a><a href="/contact">Contact</a></nav>
       <div className="cp-icons" aria-hidden="true"><Search /><User /><Heart /><ShoppingBag /></div></header>
     <nav className="cp-crumbs" aria-label="Breadcrumb">{crumbs.map((c, i) => <span key={c.label}>{i > 0 && ' / '}{c.href ? <a href={c.href}>{c.label}</a> : <b>{c.label}</b>}</span>)}</nav>
     {children}
     <footer className="cp-footer"><div><a href="/" className="cp-brand">STEELX DÉCOR<small>SS PVD ARCHITECTURAL FURNITURE</small></a></div>
-      <div><b>Furniture</b>{categoriesOf('ss-pvd-furniture').slice(0, 8).map((c) => <a key={c.slug} href={`/ss-pvd-furniture/${c.slug}`}>{c.name}</a>)}</div>
-      <div><b><a href="/ss-pvd-architectural">Architectural</a></b><a href="/projects">Projects</a><a href="/about-us">About</a><a href="/contact">Contact</a></div>
+      <div><b>Furniture</b><a href="/ss-pvd-furniture/tables">Tables</a><a href="/ss-pvd-furniture/tables/dining-tables">Dining Tables</a></div>
+      <div><b><a href="/ss-pvd-furniture/tables">Collections</a></b><a href="/projects">Projects</a><a href="/contact">Contact</a><a href="/animation-preview">Animation Concepts</a></div>
       <form className="cp-subscribe" onSubmit={(e) => { e.preventDefault(); (e.currentTarget.querySelector('input') as HTMLInputElement).value = ''; }}><b>Subscribe for Design Updates</b><span><input type="email" required placeholder="Enter your email" aria-label="Email" /><button aria-label="Subscribe"><ArrowRight /></button></span></form>
       <p>© 2026 SteelX Décor. All rights reserved.</p></footer>
   </main>;
