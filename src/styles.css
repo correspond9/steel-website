@@ -601,7 +601,7 @@ a.ad-btn-gold,a.ad-btn-ghost{text-decoration:none;display:inline-block}
 /* live home page (.home-live / .hl-*) */
 .home-live{background:#0d0b08;overflow-x:clip}
 .home-live *{box-sizing:border-box}
-.hl-header{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:26px;padding:10px 4vw;background:rgba(13,11,8,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(217,180,91,.25)}
+.hl-header{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:26px;padding:10px 4vw;background:rgba(13,11,8,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(217,180,91,.25);font-family:var(--font-sans,system-ui,sans-serif);letter-spacing:normal}
 .hl-logo img{height:52px;width:auto;display:block;filter:brightness(0) invert(1)}
 .hl-logo-footer img{height:46px;opacity:.95}
 .hl-nav{display:flex;gap:26px;margin-left:auto}

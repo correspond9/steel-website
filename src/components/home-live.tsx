@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { HeroCanvas } from './animation-demo';
+import { HeroCanvas } from './particle-hero';
 import { SiteHeader } from './site-header';
 
 export { SiteFooter } from './site-header';

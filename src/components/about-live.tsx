@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ArrowRight, Eye, Target } from 'lucide-react';
-import { Gauge } from './animation-demo';
+import { Gauge } from './particle-gauge';
 import { SiteFooter, SiteHeader } from './site-header';
 
 /* About Us rebuilt from the live Get to Know Us page (steeldecor.co.in),

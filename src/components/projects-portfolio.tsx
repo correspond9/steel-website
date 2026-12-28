@@ -3,7 +3,7 @@ import { ArrowRight, ArrowLeft, BedDouble, Building2, CalendarDays, Flower2, Hom
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { completedProjects, projectPhotos as photos, projectStatistics } from '@/lib/projects';
-import { Gauge } from '@/components/animation-demo';
+import { Gauge } from '@/components/particle-gauge';
 import { SiteHeader } from '@/components/site-header';
 
 /* Our Projects — rebuilt from the live steeldecor.co.in/our-projects page in the
